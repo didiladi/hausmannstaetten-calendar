@@ -36,4 +36,4 @@ jobs:
         GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/credentials.json
       run: |
         source venv/bin/activate
-        python /home/didi/workspace/house-calendar/src/main.py
+        python ${{ github.workspace }}/src/main.py
