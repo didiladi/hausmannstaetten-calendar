@@ -33,7 +33,7 @@ jobs:
     - name: Run Python script
       env:
         CALENDAR_ID: ${{ secrets.CALENDAR_ID }}
-        GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/credentials.json
+        GOOGLE_APPLICATION_CREDENTIALS: credentials.json
       run: |
         source venv/bin/activate
         python ${{ github.workspace }}/src/main.py
