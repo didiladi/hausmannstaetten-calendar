@@ -27,7 +27,7 @@ jobs:
     - name: Write credentials.json
       run: |
         echo "${{ secrets.GOOGLE_CREDENTIALS_JSON }}" > credentials.json
-        ls -l credentials.json  # Debugging: Print the file content to verify
+        cat credentials.json
       env:
         GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
 
