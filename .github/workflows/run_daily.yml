@@ -24,16 +24,17 @@ jobs:
         source venv/bin/activate
         pip install -r requirements.txt
 
-    - name: Set up environment variables
+    - name: Write credentials.json
       run: |
         echo "${{ secrets.GOOGLE_CREDENTIALS_JSON }}" > credentials.json
+        ls -l credentials.json  # Debugging: Print the file content to verify
       env:
         GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
 
     - name: Run Python script
       env:
         CALENDAR_ID: ${{ secrets.CALENDAR_ID }}
-        GOOGLE_APPLICATION_CREDENTIALS: credentials.json
+        GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/credentials.json
       run: |
         source venv/bin/activate
         python ${{ github.workspace }}/src/main.py
