@@ -16,7 +16,7 @@ def fetch_calendar_events(url):
 
     for event_div in soup.select('.article'):
         title = event_div.select_one('span[itemprop="name"]').text.strip()
-        if title == "Gemeinderatssitzung" or title.endswith("II") or title == "Leicht- und Metallverpackungen":
+        if title == "Gemeinderatssitzung" or title.endswith("II"):
             continue  # Skip this event
 
         date_time_str = event_div.select_one('time[itemprop="startDate"]').text.strip()
@@ -64,11 +64,11 @@ def save_to_google_calendar(events):
                     'summary': event['title'],
                     'description': event['description'],
                     'start': {
-                        'dateTime': start_datetime.isoformat() + 'Z',
+                        'dateTime': start_datetime.isoformat(),
                         'timeZone': 'Europe/Vienna',
                     },
                     'end': {
-                        'dateTime': end_datetime.isoformat() + 'Z',
+                        'dateTime': end_datetime.isoformat(),
                         'timeZone': 'Europe/Vienna',
                     },
                     'location': event['location']
@@ -79,11 +79,11 @@ def save_to_google_calendar(events):
                     'summary': event['title'],
                     'description': event['description'],
                     'start': {
-                        'dateTime': parsed_date.isoformat() + 'Z',
+                        'dateTime': parsed_date.isoformat(),
                         'timeZone': 'Europe/Vienna',
                     },
                     'end': {
-                        'dateTime': (parsed_date + datetime.timedelta(hours=1)).isoformat() + 'Z',
+                        'dateTime': (parsed_date + datetime.timedelta(hours=1)).isoformat(),
                         'timeZone': 'Europe/Vienna',
                     },
                     'location': event['location']
@@ -107,8 +107,10 @@ def save_to_google_calendar(events):
             existing_events = service.events().list(calendarId=calendar_id, q=event['title']).execute()
             for e in existing_events.get('items', []):
                 print(f"Existing event: {e['summary']}, {e['start'].get('dateTime')}, {e['start'].get('date')}")
+                #service.events().delete(calendarId=calendar_id, eventId=e['id']).execute()
 
             if not any(e['summary'] == event['title'] and ((e['start'].get('dateTime') == event_body['start'].get('dateTime') and event_body['start'].get('dateTime') != None) or e['start'].get('date') == event_body['start'].get('date')) for e in existing_events.get('items', [])):
+                
                 service.events().insert(calendarId=calendar_id, body=event_body).execute()
                 print(f"Event '{event['title']}' added to Google Calendar.")
             else:
