@@ -1,2 +1,15 @@
-credentials.json
+# Virtual environment
 venv/
+
+# Credentials and secrets
+credentials.json
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class

@@ -26,3 +26,4 @@ soupsieve==2.6
 uritemplate==4.1.1
 urllib3==2.3.0
 zope.interface==7.2
+python-dotenv==1.0.1
