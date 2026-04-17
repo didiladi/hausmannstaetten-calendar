@@ -14,6 +14,7 @@ This project automatically scrapes local events from the Hausmannstätten commun
 - **Robust Date Parsing**: Handles various time formats used on the website.
 - **Google Calendar Integration**: Syncs events seamlessly with your Google account.
 - **Duplicate Prevention**: Checks for existing events before adding new ones to avoid clutter.
+- **Automated Daily Sync**: Pre-configured GitHub Actions workflow runs the script automatically every day.
 
 ## Installation
 
@@ -38,14 +39,23 @@ export GOOGLE_APPLICATION_CREDENTIALS="path/to/credentials.json"
 
 ## Usage
 
-Run the main script:
+Run the main script manually:
 ```bash
 python src/main.py
 ```
 
+## Automation
+
+This project includes a GitHub Actions workflow (`.github/workflows/run_daily.yml`) that runs the sync automatically every day. To use it on your own fork:
+1. Go to your repository's **Settings** > **Secrets and variables** > **Actions**.
+2. Add a new repository secret named `CALENDAR_ID` with your Google Calendar ID.
+3. Add a new repository secret named `GOOGLE_CREDENTIALS_JSON` with the *entire contents* of your `credentials.json` file.
+
+## Contributing
+Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines and our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
 ## Future Improvements
 - Automate garbage collection sync via Saubermacher API.
-- Add GitHub Actions for daily automated sync.
 - Improve error reporting and logging.
 
 ## License
