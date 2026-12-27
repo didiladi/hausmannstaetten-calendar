@@ -8,6 +8,9 @@ on:
 jobs:
   run-python:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write  # for the keepalive step
 
     steps:
     - name: Checkout repository
@@ -37,3 +40,14 @@ jobs:
       run: |
         source venv/bin/activate
         python ${{ github.workspace }}/src/main.py
+
+    # GitHub disables scheduled workflows after 60 days without repository
+    # activity. Re-enabling them through the API resets that timer.
+    - name: Keep scheduled workflows enabled
+      if: always()
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        for workflow in run_daily.yml garbage_yearly.yml; do
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$workflow/enable"
+        done

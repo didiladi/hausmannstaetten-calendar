@@ -22,7 +22,10 @@ EXCLUDE_KEYWORDS = [
     "Grünschnitt",
     "Strauchschnitt",
     "Problemstoffe",
-    "Christbaum"
+    "Christbaum",
+    "Gefäßreinigung",
+    "Altstoffsammelzentrum",
+    "ASZ-Fernitz"
 ]
 
 def fetch_calendar_events(url):
