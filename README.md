@@ -15,6 +15,7 @@ This project automatically scrapes local events from the Hausmannstätten commun
 - **Google Calendar Integration**: Syncs events seamlessly with your Google account.
 - **Duplicate Prevention**: Checks for existing events before adding new ones to avoid clutter.
 - **Automated Daily Sync**: Pre-configured GitHub Actions workflow runs the script automatically every day.
+- **Yearly Garbage Calendar**: Imports the upcoming year's collection dates from Saubermacher every December.
 
 ## Installation
 
@@ -51,11 +52,28 @@ This project includes a GitHub Actions workflow (`.github/workflows/run_daily.ym
 2. Add a new repository secret named `CALENDAR_ID` with your Google Calendar ID.
 3. Add a new repository secret named `GOOGLE_CREDENTIALS_JSON` with the *entire contents* of your `credentials.json` file.
 
+## Garbage calendar
+
+`src/garbage.py` imports the [Saubermacher calendar file](https://saubermacher.com/abfuhrkalender/) for 8071 Hausmannstätten:
+
+- Only collection area I is kept (`R1`, `GR1`, `P1`), without the postfix. Area II entries are dropped.
+- Recycling centre (ASZ) dates become timed events: Wednesday 6:30-9:00, Friday 13:00-17:00, Saturday 7:30-12:00. These hours are hardcoded, as the file only has all-day entries.
+- All other entries are all-day events.
+- Re-running is safe: existing events are skipped or updated.
+
+```bash
+python src/garbage.py --dry-run          # print the planned events
+python src/garbage.py --year 2027        # import a specific year
+```
+
+The workflow `.github/workflows/garbage_yearly.yml` runs on December 15, 22 and 29 and can also be triggered manually. The daily workflow keeps it from being disabled due to repository inactivity.
+
+Run the tests with `pip install pytest && pytest`.
+
 ## Contributing
 Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines and our [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Future Improvements
-- Automate garbage collection sync via Saubermacher API.
 - Improve error reporting and logging.
 
 ## License

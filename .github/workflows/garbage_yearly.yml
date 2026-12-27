@@ -1,0 +1,49 @@
+name: Import Garbage Calendar
+
+on:
+  schedule:
+    - cron: '0 6 15,22,29 12 *'  # December 15, 22 and 29 at 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Year to import (empty: next year in December, else current year)'
+        required: false
+      dry_run:
+        description: 'Only print the planned events'
+        type: boolean
+        default: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Write credentials.json
+      env:
+        GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+      run: printf '%s' "$GOOGLE_CREDENTIALS_JSON" > credentials.json
+
+    - name: Import garbage calendar
+      env:
+        CALENDAR_ID: ${{ secrets.CALENDAR_ID }}
+        GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/credentials.json
+        YEAR: ${{ inputs.year }}
+        DRY_RUN: ${{ inputs.dry_run }}
+      run: |
+        args=()
+        if [ -n "$YEAR" ]; then args+=(--year "$YEAR"); fi
+        if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+        python src/garbage.py "${args[@]}"
